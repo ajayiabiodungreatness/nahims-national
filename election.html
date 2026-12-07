@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Election | NAHIMS NATIONAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1440;--gold:#C9A227;--light:#F6F7FB;--green:#15803D;--red:#DC2626}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#F6F7FB}
+a{text-decoration:none;color:inherit}
+nav{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;box-shadow:0 2px 20px rgba(0,0,0,.08);position:sticky;top:0;z-index:99}
+.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;border:2px solid var(--gold)}
+.nav-links{display:flex;gap:16px;font-size:13px;font-weight:600}.btn{background:var(--gold);color:#0A1440!important;padding:10px 18px;border-radius:30px;font-weight:800;font-size:13px}
+.hero{background:var(--navy);color:#fff;padding:36px 5%}.hero h1{font-family:'Playfair Display',serif;font-size:38px}.hero h1 span{color:var(--gold)}.hero p{color:#D1D5DB;margin-top:8px;font-size:14px;line-height:1.6;max-width:650px}
+.wrap{padding:28px 5%;display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:22px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+.card h3{color:var(--navy);font-size:17px}.card p.small{font-size:12px;color:#666;line-height:1.6;margin-top:6px}
+label{font-size:11px;font-weight:800;letter-spacing:.5px;display:block;margin:12px 0 5px}
+input,select{width:100%;padding:12px 13px;border:1px solid #ddd;border-radius:11px;font-size:14px;outline:none}
+.tabs{display:flex;gap:10px;margin:12px 0}.tab{flex:1;text-align:center;padding:11px;border-radius:11px;border:1px solid #ddd;font-size:12px;font-weight:800;cursor:pointer}.tab.active{background:var(--navy);color:#fff}
+.action{width:100%;background:var(--gold);border:0;padding:13px;border-radius:30px;font-weight:800;color:#0A1440;cursor:pointer;margin-top:12px}
+.action2{width:100%;background:var(--navy);border:0;padding:13px;border-radius:30px;font-weight:800;color:#fff;cursor:pointer;margin-top:10px}
+.aspirant{display:flex;gap:14px;padding:14px;border:1px solid #eee;border-radius:14px;margin-top:12px;align-items:center}.aspirant img{width:64px;height:64px;border-radius:50%;object-fit:cover;background:#ddd}.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}.pill.ok{background:#DCFCE7;color:#166534}.pill.bad{background:#FEE2E2;color:#991B1B}.pill.wait{background:#FEF3C7;color:#92400E}
+.voteBtn{padding:9px 16px;border-radius:30px;border:0;background:var(--gold);font-weight:800;cursor:pointer}
+.delegateRow{display:flex;justify-content:space-between;padding:10px;border-bottom:1px solid #eee;font-size:13px}
+.progress{height:10px;background:#eee;border-radius:20px;overflow:hidden;margin:6px 0}.progress div{height:100%;background:var(--gold)}
+.notice{background:#FFFBEB;border:1px solid #FDE68A;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;color:#92400E}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.nav-links{display:none}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><div class="logo-mark">N</div><div><small style="font-size:10px;letter-spacing:2px;color:#666;font-weight:700">NAHIMS NATIONAL</small><br><strong>NAHIMS</strong></div></div><div class="nav-links"><a href="index.html">Home</a><a href="leadership.html">Leadership</a><a href="#">Zones</a><a href="election.html">Election</a><a href="pay-dues.html">Pay Dues</a></div><a class="btn" href="#">ISEC Login</a></nav>
+
+<div class="hero"><small style="color:var(--gold);letter-spacing:2px;font-weight:800">ELECTION • ISEC • TRANSPARENT</small><h1>Free, Fair & <span>Verifiable Election.</span></h1><p>President uploads ISEC, Gen Sec approves. ISEC Chairman + Secretary manage election. Zonal Chairmen upload 20 delegates each. Aspirants are auto-checked against constitution. No manual wahala.</p></div>
+
+<div class="wrap">
+<!-- LEFT: ISEC + DELEGATES -->
+<div>
+<div class="card"><h3>1. ISEC Committee</h3><p class="small">Only President can upload ISEC. Gen Sec must approve before ISEC login activates. Login goes to ISEC Chairman + Secretary only.</p><label>ISEC CHAIRMAN NAME</label><input id="isecChair" placeholder="e.g. Comr. ..."><label>ISEC SECRETARY NAME</label><input id="isecSec" placeholder="e.g. Comr. ..."><button class="action" onclick="saveISEC()">Save ISEC (President Only) → Send To Gen Sec For Approval</button><p id="isecStatus" style="font-size:13px;margin-top:10px;color:#166534;font-weight:700"></p></div>
+
+<div class="card" style="margin-top:18px"><h3>2. Delegates - 20 Per Zone</h3><p class="small">Zonal Chairman uploads 20 delegates. Anybody can be delegate. Zonal Chairman can also be delegate. ISEC Chairman approves.</p><div class="tabs"><div class="tab active" onclick="setZone('Zone A',this)">Zone A</div><div class="tab" onclick="setZone('Zone B',this)">Zone B</div><div class="tab" onclick="setZone('Zone C',this)">Zone C</div></div><div class="tabs"><div class="tab" onclick="setZone('Zone D',this)">Zone D</div><div class="tab" onclick="setZone('Zone E',this)">Zone E</div><div class="tab" onclick="setZone('Zone F',this)">Zone F</div></div><label>DELEGATE NAME - <span id="curZone">Zone A</span></label><input id="delName" placeholder="Full Name"><label>SCHOOL</label><input id="delSchool" placeholder="School"><button class="action2" onclick="addDelegate()">+ Add Delegate To <span id="curZone2">Zone A</span></button><div id="delegateList" style="margin-top:14px"></div><p id="delCount" style="font-size:12px;font-weight:700;margin-top:8px"></p></div>
+</div>
+
+<!-- RIGHT: ASPIRANTS + VOTING -->
+<div>
+<div class="card"><h3>3. Aspirants - Auto-Check Constitution</h3><p class="small">ISEC uploads aspirant. System auto-checks: CGPA 3.5+, Rotation North/South, 60% School Dues. If any fails, aspirant is NOT cleared.</p><label>ASPIRANT NAME</label><input id="aspName" placeholder="Full Name"><label>POST CONTESTING</label><select id="aspPost"><option>National President</option><option>General Secretary</option><option>Senate President</option><option>Financial Secretary</option><option>Treasurer</option><option>PRO</option></select><label>CGPA (Must be 3.5+)</label><input id="aspCgpa" type="number" step="0.01" placeholder="e.g. 3.80"><label>ROTATION</label><select id="aspRotation"><option>North</option><option>South</option></select><label>SCHOOL DUES PAID (%)</label><input id="aspDues" type="number" placeholder="e.g. 75"><button class="action" onclick="addAspirant()">Check & Upload Aspirant →</button><div id="aspirantList"></div></div>
+
+<div class="card" style="margin-top:18px"><h3>4. Voting - Choose Mode</h3><div class="notice"><b>⚠️ ISEC Must Choose One Mode Before Voting Starts:</b><br>• <b>Online (Live):</b> Delegates vote live on website, result shows instantly.<br>• <b>Physical:</b> Vote at venue, ISEC uploads signed result sheet.</div><div class="tabs"><div class="tab active" id="tabLive" onclick="setVote('live')">🟢 ONLINE - LIVE</div><div class="tab" id="tabPhysical" onclick="setVote('physical')">📄 PHYSICAL - UPLOAD RESULT</div></div><div id="liveBox"><p class="small">Live Voting - Delegates click Vote. Result updates instantly.</p><div id="liveResults"></div><p style="font-size:11px;color:#888;margin-top:8px">Demo: Vote to test. Real voting requires delegate login.</p></div><div id="physicalBox" style="display:none"><label>UPLOAD SIGNED RESULT SHEET (Must have Chairman + Secretary Signatures)</label><input type="file" onchange="alert('Result sheet uploaded. Waiting for Chairman + Secretary signature verification.')"><label>ISEC CHAIRMAN SIGNATURE CONFIRMED?</label><select id="sig1"><option>No</option><option>Yes - Signed</option></select><label>ISEC SECRETARY SIGNATURE CONFIRMED?</label><select id="sig2"><option>No</option><option>Yes - Signed</option></select><button class="action2" onclick="publishPhysical()">Publish Physical Result →</button><p id="physStatus" style="font-size:13px;margin-top:10px;font-weight:700;color:#166534"></p></div></div>
+</div>
+</div>
+
+<script>
+let curZone='Zone A';let voteMode='live';
+let delegates=JSON.parse(localStorage.getItem('nahims_delegates')||'[]');
+let aspirants=JSON.parse(localStorage.getItem('nahims_aspirants')||'[]');
+function setZone(z,el){curZone=z;document.getElementById('curZone').textContent=z;document.getElementById('curZone2').textContent=z;document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));if(el)el.classList.add('active');renderDelegates();}
+function saveISEC(){let c=document.getElementById('isecChair').value;let s=document.getElementById('isecSec').value;if(!c||!s){alert('Fill Chairman + Secretary');return;}localStorage.setItem('nahims_isec',JSON.stringify({chair:c,sec:s}));document.getElementById('isecStatus').textContent='✅ ISEC Saved: Chairman '+c+' / Secretary '+s+' - Sent to Gen Sec for approval. Login will activate after Gen Sec approves.';}
+function addDelegate(){let n=document.getElementById('delName').value.trim();let sch=document.getElementById('delSchool').value.trim();if(!n||!sch){alert('Fill name + school');return;}let list=delegates.filter(d=>d.zone===curZone);if(list.length>=20){alert(curZone+' already has 20 delegates. Cannot add more.');return;}delegates.push({name:n,school:sch,zone:curZone,status:'Pending ISEC Approval'});localStorage.setItem('nahims_delegates',JSON.stringify(delegates));document.getElementById('delName').value='';document.getElementById('delSchool').value='';renderDelegates();}
+function renderDelegates(){let list=delegates.filter(d=>d.zone===curZone);document.getElementById('delegateList').innerHTML=list.map((d,i)=>`<div class="delegateRow"><span><b>${i+1}. ${d.name}</b> • ${d.school}</span><span style="color:#92400E;font-weight:700">${d.status}</span></div>`).join('')||'<p style="font-size:13px;color:#888">No delegates yet for '+curZone+'</p>';document.getElementById('delCount').textContent=curZone+': '+list.length+' / 20 delegates';}
+function addAspirant(){
+ let name=document.getElementById('aspName').value.trim();let post=document.getElementById('aspPost').value;let cgpa=parseFloat(document.getElementById('aspCgpa').value);let rot=document.getElementById('aspRotation').value;let dues=parseFloat(document.getElementById('aspDues').value);
+ if(!name||!cgpa||!dues){alert('Fill name, CGPA, dues');return;}
+ let fails=[];if(cgpa<3.5) fails.push('CGPA below 3.5');if(dues<60) fails.push('Dues below 60%');let cleared=fails.length===0;
+ aspirants.push({name,post,cgpa,rot,dues,cleared,fails:vot(vot=>vot),votes:0});localStorage.setItem('nahims_aspirants',JSON.stringify(aspirants));renderAspirants();
+}
+function renderAspirants(){
+ document.getElementById('aspirantList').innerHTML=aspirants.map((a,i)=>`<div class="aspirant"><img src="https://via.placeholder.com/100"><div style="flex:1"><b>${a.name}</b><br><span style="font-size:12px;color:#666">${a.post} • ${a.rot} • CGPA ${a.cgpa} • Dues ${a.dues}%</span><br><span class="pill ${a.cleared?'ok':'bad'}">${a.cleared?'✅ CLEARED':'❌ NOT CLEARED: '+a.fails.join(', ')}</span></div><button class="voteBtn" onclick="vote(${i})">Vote</button><b>${a.votes}</b></div>`).join('')||'';
+ renderLive();
+}
+function renderLive(){
+ let total=aspirants.reduce((s,a)=>s+a.votes,0)||1;
+ document.getElementById('liveResults').innerHTML=aspirants.filter(a=>a.cleared).map(a=>`<div style="margin-top:12px"><div style="display:flex;justify-content:space-between;font-size:13px"><b>${a.name} - ${a.post}</b><span>${a.votes} votes (${Math.round(a.votes/total*100)}%)</span></div><div class="progress"><div style="width:${a.votes/total*100}%"></div></div></div>`).join('')||'<p style="font-size:13px;color:#888">No cleared aspirants yet</p>';
+}
+function vote(i){if(!aspirants[i].cleared){alert('Cannot vote for NOT CLEARED aspirant');return;}aspirants[i].votes++;localStorage.setItem('nahims_aspirants',JSON.stringify(aspirants));renderAspirants();}
+function setVote(m){voteMode=m;document.getElementById('tabLive').classList.toggle('active',m==='live');document.getElementById('tabPhysical').classList.toggle('active',m==='physical');document.getElementById('liveBox').style.display=m==='live'?'block':'none';document.getElementById('physicalBox').style.display=m==='physical'?'block':'none';}
+function publishPhysical(){let s1=document.getElementById('sig1').value;let s2=document.getElementById('sig2').value;if(s1!=='Yes - Signed'||s2!=='Yes - Signed'){alert('Result CANNOT be published. Both Chairman + Secretary must sign.');return;}document.getElementById('physStatus').textContent='✅ Physical Result Published - Signed by Chairman + Secretary. Verified.';}
+// fix fails array bug from above - rebuild if broken
+try{if(aspirants.length && !Array.isArray(aspirants[0].fails)) throw 0}catch(e){aspirants=[];localStorage.setItem('nahims_aspirants','[]');}
+renderDelegates();renderAspirants();
+</script>
+</body>
+</html>

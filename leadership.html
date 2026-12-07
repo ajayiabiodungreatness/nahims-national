@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Leadership | NAHIMS NATIONAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1440;--gold:#C9A227;--light:#F6F7FB;--grey:#6B7280}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#fff;color:#111}
+a{text-decoration:none;color:inherit}
+nav{background:#fff;position:sticky;top:0;z-index:99;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:52px;height:52px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:22px;border:2px solid var(--gold)}
+.logo small{display:block;font-size:10px;letter-spacing:2px;color:var(--grey);font-weight:700}.logo strong{font-size:18px;color:var(--navy)}
+.nav-links{display:flex;gap:18px;font-size:13px;font-weight:600}.btn{background:var(--gold);color:#0A1440!important;padding:10px 18px;border-radius:30px;font-weight:800;font-size:13px}
+.hero{background:var(--navy);color:#fff;padding:40px 5%}.hero h1{font-family:'Playfair Display',serif;font-size:42px}.hero h1 span{color:var(--gold)}.hero p{color:#D1D5DB;margin-top:10px;line-height:1.7;font-size:14px;max-width:600px}
+.controls{padding:20px 5%;display:flex;gap:12px;flex-wrap:wrap;background:#fff;position:sticky;top:78px;z-index:90;box-shadow:0 2px 10px rgba(0,0,0,.05)}
+.controls input{flex:1;min-width:220px;padding:13px 16px;border:1px solid #ddd;border-radius:30px;outline:none;font-size:14px}
+.controls select{padding:13px 14px;border:1px solid #ddd;border-radius:30px;font-size:13px;font-weight:600}
+.section{padding:36px 5%}.section h2{font-family:'Playfair Display',serif;font-size:28px;color:var(--navy);margin-bottom:6px}.section h2 span{color:var(--gold)}.section p.sub{color:#666;font-size:13px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.card{background:var(--light);border-radius:16px;overflow:hidden;border:1px solid #eee;position:relative}
+.card img{width:100%;height:230px;object-fit:cover;background:#ddd;display:block}
+.card .pad{padding:14px}.num{position:absolute;top:10px;left:10px;background:var(--gold);color:var(--navy);font-weight:800;font-size:12px;padding:5px 10px;border-radius:20px}
+.card h3{font-size:15px;color:var(--navy)}.card .post{font-size:12px;font-weight:800;color:var(--gold);letter-spacing:.5px;margin:4px 0}.card .school{font-size:12px;color:#666}.badge{font-size:10px;background:#E8F5E9;color:#1B5E20;padding:3px 8px;border-radius:10px;font-weight:700}
+.tabs{display:flex;gap:10px;margin-top:18px;flex-wrap:wrap}.tab{padding:9px 16px;border-radius:30px;border:1px solid #ddd;font-size:13px;font-weight:600;cursor:pointer;background:#fff}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+footer{background:#070D2E;color:#fff;padding:30px 5%;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;font-size:13px}
+@media(max-width:900px){.grid{grid-template-columns:repeat(2,1fr)}.nav-links{display:none}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}.hero h1{font-size:32px}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><div class="logo-mark">N</div><div><small>NAHIMS NATIONAL</small><strong>NAHIMS</strong></div></div><div class="nav-links"><a href="index.html">Home</a><a href="#">About</a><a href="leadership.html">Leadership</a><a href="#">Zones</a><a href="#">Newsroom</a><a href="#">Election</a><a href="#">Pay Dues</a></div><a class="btn" href="#">Login</a></nav>
+
+<div class="hero"><small style="color:var(--gold);letter-spacing:2px;font-weight:800">LEADERSHIP DIRECTORY • 2026 ADMINISTRATION</small><h1>Meet The People <span>Serving The Movement.</span></h1><p>National Executives, Senate, Zonal Chairmen and Chapter Presidents. Search by name, school or zone. When a leader updates his profile, it updates here + Homepage automatically.</p></div>
+
+<div class="controls">
+<input id="searchInput" placeholder="Search by name, school, post... e.g. OAU, Zone A, President" oninput="filterLeaders()">
+<select id="zoneFilter" onchange="filterLeaders()"><option value="">All Zones</option><option>Zone A</option><option>Zone B</option><option>Zone C</option><option>Zone D</option><option>Zone E</option><option>Zone F</option></select>
+<select id="levelFilter" onchange="filterLeaders()"><option value="">All Levels</option><option>NEC</option><option>Senate</option><option>Zonal</option><option>Chapter</option></select>
+</div>
+
+<div class="section">
+<h2>NEC <span>• National Executive Council</span></h2><p class="sub">Numbered from President No.1 to lowest. President is No.1.</p>
+<div class="grid" id="necGrid"></div>
+</div>
+
+<div class="section" style="background:var(--light)">
+<h2>Senate <span>• The Law Makers</span></h2><p class="sub">Senate President, Deputy, Clerk, Chief Whip and Senators.</p>
+<div class="grid" id="senateGrid"></div>
+</div>
+
+<div class="section">
+<h2>Zonal Chairmen <span>• Zones A - F</span></h2><p class="sub">One Chairman per Zone. Each Chairman manages his Zone Chapters.</p>
+<div class="grid" id="zonalGrid"></div>
+</div>
+
+<div class="section" style="background:var(--light)">
+<h2>Chapter Presidents <span>• All Schools</span></h2><p class="sub">Use search above to find your school Chapter President.</p>
+<div class="tabs"><div class="tab active" onclick="setZone('')">All</div><div class="tab" onclick="setZone('Zone A')">Zone A</div><div class="tab" onclick="setZone('Zone B')">Zone B</div><div class="tab" onclick="setZone('Zone C')">Zone C</div><div class="tab" onclick="setZone('Zone D')">Zone D</div><div class="tab" onclick="setZone('Zone E')">Zone E</div><div class="tab" onclick="setZone('Zone F')">Zone F</div></div>
+<div class="grid" id="chapterGrid"></div>
+</div>
+
+<footer><span><b style="color:var(--gold)">NAHIMS NATIONAL</b> • ESTD 2008 • Smart Information, Smart Decision</span><span>info@nahimsnational.org • National Secretariat</span></footer>
+
+<script>
+// CENTRAL LEADERSHIP DATA - SAME SOURCE AS HOMEPAGE
+// In final build this comes from Firebase. Leaders edit only their own card.
+let LEADERS = JSON.parse(localStorage.getItem('nahims_leaders') || 'null') || [
+{no:1,name:"Name of President",post:"National President",school:"School Name",zone:"Zone A",level:"NEC",photo:"https://via.placeholder.com/400x400",status:"Active"},
+{no:2,name:"Name of Gen Sec",post:"General Secretary",school:"School Name",zone:"Zone B",level:"NEC",photo:"https://via.placeholder.com/400x400",status:"Active"},
+{no:3,name:"Name of Senate President",post:"Senate President",school:"School Name",zone:"Zone C",level:"Senate",photo:"https://via.placeholder.com/400x400",status:"Active"},
+{no:4,name:"Name of Fin Sec",post:"Financial Secretary",school:"School Name",zone:"Zone D",level:"NEC",photo:"https://via.placeholder.com/400x400",status:"Active"},
+{no:5,name:"Name of Treasurer",post:"Treasurer",school:"School Name",zone:"Zone E",level:"NEC",photo:"https://via.placeholder.com/400x400",status:"Active"},
+{no:6,name:"Name of PRO",post:"Public Relations Officer",school:"School Name",zone:"Zone F",level:"NEC",photo:"https://via.placeholder.com/400x400",status:"Active"},
+];
+
+let ZONAL = [
+{name:"Zone A Chairman",post:"Zonal Chairman - Zone A",school:"School",zone:"Zone A",level:"Zonal",photo:"https://via.placeholder.com/400x400"},
+{name:"Zone B Chairman",post:"Zonal Chairman - Zone B",school:"School",zone:"Zone B",level:"Zonal",photo:"https://via.placeholder.com/400x400"},
+{name:"Zone C Chairman",post:"Zonal Chairman - Zone C",school:"School",zone:"Zone C",level:"Zonal",photo:"https://via.placeholder.com/400x400"},
+{name:"Zone D Chairman",post:"Zonal Chairman - Zone D",school:"School",zone:"Zone D",level:"Zonal",photo:"https://via.placeholder.com/400x400"},
+{name:"Zone E Chairman",post:"Zonal Chairman - Zone E",school:"School",zone:"Zone E",level:"Zonal",photo:"https://via.placeholder.com/400x400"},
+{name:"Zone F Chairman",post:"Zonal Chairman - Zone F",school:"School",zone:"Zone F",level:"Zonal",photo:"https://via.placeholder.com/400x400"},
+];
+
+let CHAPTERS = [
+{name:"Chapter President - OAU",post:"Chapter President",school:"Obafemi Awolowo University",zone:"Zone A",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - UNILAG",post:"Chapter President",school:"University of Lagos",zone:"Zone A",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - UI",post:"Chapter President",school:"University of Ibadan",zone:"Zone B",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - UNN",post:"Chapter President",school:"University of Nigeria Nsukka",zone:"Zone C",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - ABU",post:"Chapter President",school:"Ahmadu Bello University",zone:"Zone D",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - UNIJOS",post:"Chapter President",school:"University of Jos",zone:"Zone E",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - UNICAL",post:"Chapter President",school:"University of Calabar",zone:"Zone F",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+{name:"Chapter President - FUTA",post:"Chapter President",school:"Federal University of Technology Akure",zone:"Zone B",level:"Chapter",photo:"https://via.placeholder.com/400x400"},
+];
+
+function card(l){return `<div class="card"><span class="num">${l.no ? 'No. '+l.no : l.zone}</span><img src="${l.photo}"><div class="pad"><h3>${l.name}</h3><div class="post">${l.post.toUpperCase()}</div><div class="school">${l.school} • ${l.zone}</div><div style="margin-top:8px"><span class="badge">● Active</span> <a href="#" style="font-size:12px;font-weight:700;color:var(--navy)">View Profile →</a></div></div></div>`}
+function render(){
+  let q=(document.getElementById('searchInput').value||'').toLowerCase();
+  let z=document.getElementById('zoneFilter').value;
+  let lv=document.getElementById('levelFilter').value;
+  let filt=(arr)=>arr.filter(l=> (l.name+l.post+l.school+l.zone).toLowerCase().includes(q) && (!z||l.zone===z) && (!lv||l.level===lv));
+  document.getElementById('necGrid').innerHTML = filt(LEADERS.filter(l=>l.level==='NEC')).map(card).join('') || '<p>No NEC found</p>';
+  document.getElementById('senateGrid').innerHTML = filt(LEADERS.filter(l=>l.level==='Senate')).map(card).join('') || '<p>No Senate found</p>';
+  document.getElementById('zonalGrid').innerHTML = filt(ZONAL).map(card).join('');
+  document.getElementById('chapterGrid').innerHTML = filt(CHAPTERS).map(card).join('');
+}
+function filterLeaders(){render()}
+function setZone(z){document.getElementById('zoneFilter').value=z;render();document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'))}
+render();
+</script>
+</body>
+</html>

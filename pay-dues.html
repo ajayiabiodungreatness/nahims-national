@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pay Dues | NAHIMS NATIONAL</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0A1440;--gold:#C9A227;--light:#F6F7FB;--green:#15803D;--red:#DC2626}
+*{margin:0;padding:0;box-sizing:border-box}body{font-family:'Inter',sans-serif;background:#F6F7FB}
+a{text-decoration:none;color:inherit}
+nav{background:#fff;display:flex;align-items:center;justify-content:space-between;padding:14px 5%;box-shadow:0 2px 20px rgba(0,0,0,.08);position:sticky;top:0;z-index:99}
+.logo{display:flex;align-items:center;gap:12px}.logo-mark{width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--gold);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;border:2px solid var(--gold)}
+.nav-links{display:flex;gap:16px;font-size:13px;font-weight:600}.btn{background:var(--gold);color:#0A1440!important;padding:10px 18px;border-radius:30px;font-weight:800;font-size:13px}
+.hero{background:var(--navy);color:#fff;padding:36px 5%}.hero h1{font-family:'Playfair Display',serif;font-size:38px}.hero h1 span{color:var(--gold)}.hero p{color:#D1D5DB;margin-top:8px;font-size:14px;line-height:1.6;max-width:650px}
+.wrap{padding:30px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:22px;align-items:start}
+.card{background:#fff;border-radius:18px;padding:24px;box-shadow:0 5px 20px rgba(0,0,0,.05)}
+.card h3{font-size:18px;color:var(--navy);margin-bottom:6px}.card p.small{font-size:12px;color:#666;line-height:1.6}
+label{font-size:12px;font-weight:700;letter-spacing:.5px;color:#333;display:block;margin:14px 0 6px}
+input,select,textarea{width:100%;padding:13px 14px;border:1px solid #ddd;border-radius:12px;outline:none;font-size:14px;background:#fff}
+input:focus,select:focus{border-color:var(--gold)}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tabs{display:flex;gap:10px;margin:14px 0}.tab{flex:1;text-align:center;padding:12px;border-radius:12px;border:1px solid #ddd;font-size:13px;font-weight:700;cursor:pointer}.tab.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bankBox{background:#FFFBEB;border:1px dashed var(--gold);border-radius:12px;padding:14px;font-size:13px;line-height:1.8;display:none}.bankBox b{color:var(--navy)}
+.uploadBox{border:2px dashed #ddd;border-radius:12px;padding:18px;text-align:center;margin-top:6px;cursor:pointer}.uploadBox:hover{border-color:var(--gold)}
+.payBtn{width:100%;background:var(--gold);border:0;padding:15px;border-radius:30px;font-weight:800;font-size:15px;color:#0A1440;cursor:pointer;margin-top:18px}
+.note{background:#EFF6FF;border:1px solid #BFDBFE;padding:12px;border-radius:12px;font-size:12px;line-height:1.6;color:#1E40AF;margin-top:14px}
+.split{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}.split div{background:var(--light);border-radius:12px;padding:12px;text-align:center}.split b{color:var(--navy);font-size:18px}.split span{font-size:11px;color:#666;font-weight:700}
+.statusCard{margin-top:16px;padding:14px;border-radius:12px;font-size:13px;line-height:1.6;display:none}
+.statusCard.ok{background:#F0FDF4;border:1px solid #BBF7D0;color:#166534}.statusCard.wait{background:#FFFBEB;border:1px solid #FDE68A;color:#92400E}
+.history{margin-top:14px}.historyItem{display:flex;justify-content:space-between;align-items:center;padding:12px;border-bottom:1px solid #eee;font-size:13px}.pill{padding:4px 10px;border-radius:20px;font-size:11px;font-weight:800}.pill.approved{background:#DCFCE7;color:#166534}.pill.pending{background:#FEF3C7;color:#92400E}.pill.rejected{background:#FEE2E2;color:#991B1B}
+.lock{font-size:11px;color:#888;margin-top:10px;text-align:center}
+@media(max-width:850px){.wrap{grid-template-columns:1fr}.nav-links{display:none}.hero h1{font-size:30px}}
+</style>
+</head>
+<body>
+<nav><div class="logo"><div class="logo-mark">N</div><div><small style="font-size:10px;letter-spacing:2px;color:#666;font-weight:700">NAHIMS NATIONAL</small><br><strong>NAHIMS</strong></div></div><div class="nav-links"><a href="index.html">Home</a><a href="leadership.html">Leadership</a><a href="#">Zones</a><a href="#">Newsroom</a><a href="#">Election</a><a href="pay-dues.html">Pay Dues</a></div><a class="btn" href="#">Login</a></nav>
+
+<div class="hero"><small style="color:var(--gold);letter-spacing:2px;font-weight:800">PAY DUES • SECURE • VERIFIED</small><h1>Pay Your Dues. <span>Stay Active.</span></h1><p>Pay online or pay to association account and upload receipt. Approved by any 1 of President / Treasurer / Fin Sec. Your payment is private - only you and finance body see your record. Total money is NEVER shown publicly.</p></div>
+
+<div class="wrap">
+<!-- LEFT : PAY FORM -->
+<div class="card">
+<h3>1. Who Are You?</h3><p class="small">This links your payment to your chapter, so 60-20-20 split works automatically.</p>
+<div class="row"><div><label>FULL NAME</label><input id="pName" placeholder="e.g. Ajayi Abiodun"></div><div><label>MATRIC / REG NO</label><input id="pMatric" placeholder="e.g. HIM/2024/001"></div></div>
+<div class="row"><div><label>ZONE</label><select id="pZone"><option>Zone A</option><option>Zone B</option><option>Zone C</option><option>Zone D</option><option>Zone E</option><option>Zone F</option></select></div><div><label>SCHOOL / CHAPTER</label><input id="pSchool" placeholder="e.g. OAU"></div></div>
+<label>DUES TYPE</label><select id="duesType" onchange="updateSplit()"><option value="National">National Dues - Full Year</option><option value="Zonal">Zonal Dues</option><option value="Chapter">Chapter Dues</option><option value="Convention">Convention Fee</option></select>
+
+<h3 style="margin-top:22px">2. How Do You Want To Pay?</h3>
+<div class="tabs"><div class="tab active" id="tabOnline" onclick="setPay('online')">💳 Pay Online Now</div><div class="tab" id="tabTransfer" onclick="setPay('transfer')">🏦 Transfer + Upload Receipt</div></div>
+
+<div id="bankBox" class="bankBox"><b>NAHIMS NATIONAL - ASSOCIATION ACCOUNT</b><br>Bank: <b>To Be Provided By Finance Body</b><br>Account No: <b>To Be Provided By Finance Body</b><br>Account Name: <b>NAHIMS NATIONAL</b><br><span style="color:#92400E">⚠️ Do NOT include password, card PIN or OTP. Only upload receipt after transfer.</span></div>
+
+<div id="amountBox"><label>AMOUNT (NGN) - Set by Finance Body</label><input id="pAmount" type="number" placeholder="e.g. 5000"></div>
+
+<div><label>UPLOAD RECEIPT / PROOF (For Transfer Only)</label><div class="uploadBox" onclick="document.getElementById('receiptFile').click()"><div style="font-size:24px">📤</div><b style="font-size:13px">Click to upload receipt</b><p style="font-size:11px;color:#888">JPG, PNG or PDF • Max 5MB • Must show name, amount, date</p><input type="file" id="receiptFile" hidden onchange="showFile(this)"><p id="fileName" style="font-size:12px;color:var(--green);font-weight:700;margin-top:6px"></p></div></div>
+
+<div class="note"><b>Auto-Split - 60-20-20 (Background, Not Public)</b><div class="split"><div><b>60%</b><br><span>NATIONAL</span></div><div><b>20%</b><br><span>ZONE</span></div><div><b>20%</b><br><span>CHAPTER</span></div></div><p style="margin-top:8px">Example: If you pay ₦5,000 National dues, system records ₦3,000 National, ₦1,000 Zone, ₦1,000 Chapter automatically. You don't calculate. Finance body sees split. Public never sees total.</p></div>
+
+<button class="payBtn" onclick="submitDues()">Submit Payment For Approval →</button>
+<p class="lock">🔒 Private: Only you + President / Treasurer / Fin Sec can see this payment. Total balance is hidden from everyone else.</p>
+<div id="statusBox" class="statusCard wait"></div>
+</div>
+
+<!-- RIGHT : MY PAYMENTS + HOW IT WORKS -->
+<div>
+<div class="card"><h3>My Payments</h3><p class="small">Only YOUR payments. You cannot see other people's payments.</p><div class="history" id="historyList"><p style="font-size:13px;color:#888">No payment yet. Pay above to see history.</p></div></div>
+<div class="card" style="margin-top:16px"><h3>How Approval Works</h3><p class="small" style="line-height:1.8"><b>Step 1:</b> You submit payment + receipt.<br><b>Step 2:</b> Notification goes to President, Treasurer, Fin Sec.<br><b>Step 3:</b> Any 1 of them clicks Approve or Reject.<br><b>Step 4:</b> You get Verify Code + slip with barcode.<br><b>Step 5:</b> Use Verify Code on Verify Page to prove you paid.<br><br><b>Eligibility:</b> 60% school dues required for election / voting. System checks this automatically in Election Page.</p></div>
+<div class="card" style="margin-top:16px;background:var(--navy);color:#fff"><h3 style="color:#fff">Need Help?</h3><p style="font-size:13px;color:#D1D5DB;line-height:1.7">Contact Finance Body via official channel. Never send your card PIN or OTP to anyone, including executives.</p></div>
+</div>
+</div>
+
+<script>
+let payMode='online';
+function setPay(m){payMode=m;document.getElementById('tabOnline').classList.toggle('active',m==='online');document.getElementById('tabTransfer').classList.toggle('active',m==='transfer');document.getElementById('bankBox').style.display=m==='transfer'?'block':'none';document.getElementById('amountBox').style.display='block';}
+function showFile(el){if(el.files[0]) document.getElementById('fileName').textContent='✅ '+el.files[0].name+' uploaded';}
+function updateSplit(){}
+function submitDues(){
+ let name=document.getElementById('pName').value.trim();let matric=document.getElementById('pMatric').value.trim();let zone=document.getElementById('pZone').value;let school=document.getElementById('pSchool').value.trim();let type=document.getElementById('duesType').value;let amt=document.getElementById('pAmount').value;
+ if(!name||!matric||!school||!amt){alert('Please fill Name, Matric, School and Amount');return;}
+ let code='NAH-'+Math.floor(100000+Math.random()*900000);
+ let rec={name,matric,zone,school,type,amount:amt,code,mode:payMode,status:'Pending',date:new Date().toLocaleDateString()};
+ let all=JSON.parse(localStorage.getItem('nahims_dues')||'[]');all.unshift(rec);localStorage.setItem('nahims_dues',JSON.stringify(all));
+ let sb=document.getElementById('statusBox');sb.style.display='block';sb.className='statusCard wait';sb.innerHTML='<b>⏳ Submitted! Waiting For Approval</b><br>Your payment of ₦'+amt+' ('+type+') has been sent to President / Treasurer / Fin Sec. Any 1 will approve.<br><b>Your Verify Code: '+code+'</b> - Keep it. You will use it on Verify Page after approval.';
+ renderHistory();
+}
+function renderHistory(){
+ let all=JSON.parse(localStorage.getItem('nahims_dues')||'[]');
+ if(!all.length) return;
+ document.getElementById('historyList').innerHTML=all.map(r=>`<div class="historyItem"><div><b>${r.type}</b><br><span style="color:#888">₦${r.amount} • ${r.date} • ${r.code}</span></div><span class="pill ${r.status==='Approved'?'approved':'pending'}">${r.status.toUpperCase()}</span></div>`).join('');
+}
+renderHistory();
+</script>
+</body>
+</html>

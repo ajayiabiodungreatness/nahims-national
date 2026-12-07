@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newsroom | NAHIMS NATIONAL</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#fff;color:#111}
+nav{background:#fff;display:flex;justify-content:space-between;align-items:center;padding:14px 5%;box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.logo{font-weight:800;font-size:18px;color:#0A1440}
+.logo span{color:#C9A227}
+.nav-links{display:flex;gap:16px;font-size:13px;font-weight:600}
+.nav-links a{text-decoration:none;color:#111}
+.hero{background:#0A1440;color:#fff;padding:32px 5%}
+.hero h1{font-size:32px}
+.hero h1 span{color:#C9A227}
+.hero p{color:#D1D5DB;margin-top:8px;font-size:14px}
+.wrap{padding:24px 5%;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
+.card{background:#F6F7FB;border-radius:14px;padding:16px;margin-top:14px;border:1px solid #eee}
+.card h3{color:#0A1440;margin:6px 0}
+.card p{font-size:13px;color:#555;line-height:1.6}
+.tag{font-size:11px;font-weight:800;color:#C9A227}
+.formBox{background:#fff;border:1px solid #eee;border-radius:16px;padding:18px}
+label{font-size:11px;font-weight:800;display:block;margin:12px 0 5px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #ddd;border-radius:10px;font-size:14px}
+.btn{width:100%;background:#C9A227;border:0;padding:13px;border-radius:30px;font-weight:800;margin-top:12px;cursor:pointer}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.nav-links{display:none}}
+</style>
+</head>
+<body>
+
+<nav>
+<div class="logo">NAHIMS <span>NATIONAL</span></div>
+<div class="nav-links"><a href="index.html">Home</a><a href="leadership.html">Leadership</a><a href="newsroom.html">Newsroom</a><a href="election.html">Election</a><a href="pay-dues.html">Pay Dues</a></div>
+<a href="dashboard.html" style="background:#C9A227;padding:10px 16px;border-radius:30px;font-weight:800;font-size:13px;text-decoration:none;color:#0A1440">Dashboard</a>
+</nav>
+
+<div class="hero">
+<small style="color:#C9A227;letter-spacing:2px;font-weight:800">NEWSROOM • OFFICIAL ONLY</small>
+<h1>News From <span>National HQ.</span></h1>
+<p>Press Release, Announcement, Election. Ordered by date.</p>
+</div>
+
+<div class="wrap">
+<div>
+<h3>Latest News</h3>
+<div id="newsList"><p>Loading news...</p></div>
+</div>
+
+<div>
+<div class="formBox">
+<h3>Upload News (PRO / President / Gen Sec Only)</h3>
+<label>TITLE</label>
+<input id="nTitle" placeholder="News title">
+<label>TYPE</label>
+<select id="nType"><option>PRESS RELEASE</option><option>ANNOUNCEMENT</option><option>ELECTION</option><option>EVENT</option></select>
+<label>MESSAGE</label>
+<textarea id="nMsg" rows="4" placeholder="Write news..."></textarea>
+<button class="btn" onclick="addNews()">Publish News</button>
+<p id="msg" style="font-size:12px;color:green;font-weight:700;margin-top:8px"></p>
+</div>
+</div>
+</div>
+
+<script>
+// FIXED: Always show default news if storage is empty
+let news = [];
+try {
+  news = JSON.parse(localStorage.getItem('nahims_news') || '[]');
+} catch(e) { news = []; }
+
+if (!news || news.length === 0) {
+  news = [
+    {title:'NAHIMS National Opens Official Website', type:'PRESS RELEASE', msg:'Verified information for all HIM students in Nigeria, in one place.', date: new Date().toLocaleDateString()},
+    {title:'Zonal Chairmen Announced', type:'ANNOUNCEMENT', msg:'Meet the 6 Zonal Chairmen leading Zones A to F.', date: new Date().toLocaleDateString()},
+    {title:'ISEC Committee To Be Announced', type:'ELECTION', msg:'President to upload ISEC, Gen Sec to approve, before election.', date: new Date().toLocaleDateString()}
+  ];
+  localStorage.setItem('nahims_news', JSON.stringify(news));
+}
+
+function render() {
+  let box = document.getElementById('newsList');
+  box.innerHTML = news.map(function(n){
+    return '<div class="card"><span class="tag">'+n.type+' • '+n.date+'</span><h3>'+n.title+'</h3><p>'+n.msg+'</p></div>';
+  }).join('');
+}
+
+function addNews() {
+  let t = document.getElementById('nTitle').value.trim();
+  let ty = document.getElementById('nType').value;
+  let m = document.getElementById('nMsg').value.trim();
+  if(!t || !m){ alert('Fill title + message'); return; }
+  news.unshift({title:t, type:ty, msg:m, date: new Date().toLocaleDateString()});
+  localStorage.setItem('nahims_news', JSON.stringify(news));
+  document.getElementById('nTitle').value = '';
+  document.getElementById('nMsg').value = '';
+  document.getElementById('msg').textContent = 'Published!';
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
